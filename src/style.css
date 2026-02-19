@@ -1,0 +1,71 @@
+/* 1. يجب أن يكون هذا السطر هو الأول دائماً */
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen&family=Inter:wght@300;400;600&display=swap');
+
+/* 2. يليه استيراد Tailwind */
+@import "tailwindcss";
+
+/* 3. ثم تعريف الثيم والمتغيرات */
+@theme {
+  --font-pixel: 'Silkscreen', cursive;
+  --font-sans: 'Inter', sans-serif;
+  --color-primary: #66c0f4; /* Steam Blue */
+  --color-accent: #c7d5e0;  /* Steam Text */
+  --color-dark: #171a21;    /* Steam Background */
+  --color-darker: #1b2838;  /* Steam Card BG */
+}
+
+:root {
+  background-color: var(--color-dark);
+  color: white;
+  font-family: var(--font-sans);
+  /* خلفية شبكية خفيفة جداً */
+  background-image: linear-gradient(#1b2838 1px, transparent 1px), linear-gradient(90deg, #1b2838 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* عناوين بكسل */
+h1, h2, h3, .pixel-font {
+  font-family: var(--font-pixel);
+  letter-spacing: -1px;
+}
+
+/* إلغاء شريط التمرير */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* تأثيرات البكسل (حواف حادة وظلال صلبة) */
+.pixel-box {
+  border: 2px solid #66c0f4;
+  box-shadow: 4px 4px 0px #000000;
+  transition: all 0.2s;
+}
+
+.pixel-box:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.pixel-box:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #000000;
+}
+
+/* إلغاء التدوير في كل مكان ليصبح بكسلي */
+* { border-radius: 0 !important; }
+
+/* Glitch Animation Keyframes */
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+/* كلاس جاهز للاستخدام */
+.hover-glitch:hover {
+  animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+  color: #66c0f4; /* Steam Blue */
+  text-shadow: 2px 2px #ff0000, -2px -2px #0000ff; /* تأثير ثلاثي الأبعاد */
+}
